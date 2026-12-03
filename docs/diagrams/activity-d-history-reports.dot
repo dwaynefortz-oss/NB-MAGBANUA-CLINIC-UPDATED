@@ -1,0 +1,75 @@
+digraph G { graph [rankdir=LR, splines=polyline, nodesep=0.44, ranksep=1.0, bgcolor=white, pad=0.4, fontname=Arial, fontsize=24, labelloc=t, label="D. Patient record history, logs and overview reports\n\n"]; node [shape=box, style=rounded, fontname=Arial, fontsize=14, margin="0.18,0.13", color=black]; edge [fontname=Arial, fontsize=11, arrowsize=0.65, color=black];
+"start" [shape=circle,style=filled,fillcolor=black,width=0.18,height=0.18,fixedsize=true,label=""];
+"type" [shape=diamond,label="Staff / Clinic owner\n────────────\nSelect\nreport type"];
+"patient" [shape=box,label="Staff / Clinic owner\n────────────\nOpen Patients; search\nand select one patient"];
+"history" [shape=box,label="System\n────────────\nDisplay selected patient history"];
+"export" [shape=diamond,label="Staff / Clinic owner\n────────────\nExport patient\nlog?"];
+"finish" [shape=box,label="Staff / Clinic owner\n────────────\nFinish viewing history"];
+"endview" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+"single" [shape=box,label="System\n────────────\nBuild selected patient log"];
+"all" [shape=box,label="Staff / Clinic owner\n────────────\nChoose Export all patient records;\nreview scope and confirm"];
+"authorized" [shape=diamond,label="System\n────────────\nStaff/owner\nauthorized?"];
+"denied" [shape=box,label="Staff / Clinic owner\n────────────\nAccess denied"];
+"enddenied" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+"allbuild" [shape=box,label="System\n────────────\nRetrieve all patient records,\nincluding inactive/unbooked patients"];
+"owner" [shape=box,label="Staff / Clinic owner\n────────────\nOpen owner Overview; choose\nExport overview report"];
+"ownercheck" [shape=diamond,label="System\n────────────\nClinic\nowner?"];
+"ownerdenied" [shape=box,label="Staff / Clinic owner\n────────────\nOverview export unavailable\nto staff and patients"];
+"ownerend" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+"aggregate" [shape=box,label="System\n────────────\nBuild four summary metrics\nand three aggregate charts"];
+"preview" [shape=box,label="System\n────────────\nDisplay print preview\nfor the selected report"];
+"review" [shape=box,label="Staff / Clinic owner\n────────────\nReview report contents"];
+"print" [shape=box,label="Staff / Clinic owner\n────────────\nChoose Print / Save as PDF"];
+"dialog" [shape=box,label="System\n────────────\nOpen browser print dialog"];
+"save" [shape=box,label="Staff / Clinic owner\n────────────\nPrint report or save PDF"];
+"end" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+{ rank=same; "start"; "type"; "patient"; }
+{ rank=same; "history"; "export"; "finish"; "single"; }
+{ rank=same; "endview"; "all"; "authorized"; "denied"; "allbuild"; }
+{ rank=same; "enddenied"; "owner"; "ownercheck"; "ownerdenied"; "aggregate"; }
+{ rank=same; "ownerend"; "preview"; "review"; "print"; }
+{ rank=same; "dialog"; "save"; "end"; }
+"start" -> "type" [style=invis,weight=100];
+"type" -> "patient" [style=invis,weight=100];
+"history" -> "export" [style=invis,weight=100];
+"export" -> "finish" [style=invis,weight=100];
+"finish" -> "single" [style=invis,weight=100];
+"endview" -> "all" [style=invis,weight=100];
+"all" -> "authorized" [style=invis,weight=100];
+"authorized" -> "denied" [style=invis,weight=100];
+"denied" -> "allbuild" [style=invis,weight=100];
+"enddenied" -> "owner" [style=invis,weight=100];
+"owner" -> "ownercheck" [style=invis,weight=100];
+"ownercheck" -> "ownerdenied" [style=invis,weight=100];
+"ownerdenied" -> "aggregate" [style=invis,weight=100];
+"ownerend" -> "preview" [style=invis,weight=100];
+"preview" -> "review" [style=invis,weight=100];
+"review" -> "print" [style=invis,weight=100];
+"dialog" -> "save" [style=invis,weight=100];
+"save" -> "end" [style=invis,weight=100];
+"start" -> "type" [label="",constraint=false];
+"type" -> "patient" [label="One patient",constraint=false];
+"type" -> "all" [label="All patients",constraint=true];
+"type" -> "owner" [label="Overview",constraint=true];
+"patient" -> "history" [label="",constraint=true];
+"history" -> "export" [label="",constraint=false];
+"export" -> "finish" [label="No",constraint=false];
+"finish" -> "endview" [label="",constraint=true];
+"export" -> "single" [label="Yes",constraint=false];
+"single" -> "preview" [label="",constraint=true];
+"all" -> "authorized" [label="",constraint=false];
+"authorized" -> "denied" [label="No",constraint=false];
+"denied" -> "enddenied" [label="",constraint=true];
+"authorized" -> "allbuild" [label="Yes",constraint=false];
+"allbuild" -> "preview" [label="",constraint=true];
+"owner" -> "ownercheck" [label="",constraint=false];
+"ownercheck" -> "ownerdenied" [label="No",constraint=false];
+"ownerdenied" -> "ownerend" [label="",constraint=true];
+"ownercheck" -> "aggregate" [label="Yes",constraint=false];
+"aggregate" -> "preview" [label="",constraint=true];
+"preview" -> "review" [label="",constraint=false];
+"review" -> "print" [label="",constraint=false];
+"print" -> "dialog" [label="",constraint=true];
+"dialog" -> "save" [label="",constraint=false];
+"save" -> "end" [label="",constraint=false];
+}

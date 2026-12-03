@@ -1,0 +1,76 @@
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+process.env.NODE_ENV='test';process.env.DB_PATH=':memory:';process.env.SEED_TEST_PASSWORD='SeedFixture123!';
+const {server}=await import('../server/server.js');
+const {db,dateOffset}=await import('../server/database.js');
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+after(()=>server.close());
+const base=`http://127.0.0.1:${server.address().port}/api`;
+async function api(route,method='GET',body,cookie=''){
+  const r=await fetch(base+route,{method,headers:{'Content-Type':'application/json',Cookie:cookie},body:body?JSON.stringify(body):undefined});
+  return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};
+}
+const login=async username=>(await api('/login','POST',{username,password:'SeedFixture123!'})).cookie;
+const owner=await login('yongco'),admin=await login('angeles'),patient=await login('dwaynelei');
+const day=n=>new Date(dateOffset(n)+'T12:00:00').getDay()===0?dateOffset(n+1):dateOffset(n);
+
+test('Staff date blocks reach patient calendars and all booking paths while preserving visits',async()=>{
+  const date=day(40),next=day(43),route='/dentists/1/calendar';
+  const book={date,time:'09:00',dentist_id:1,service_id:1};
+  const existing=await api('/appointments','POST',book,patient);assert.equal(existing.status,201);
+  const original=db.prepare('SELECT * FROM appointments WHERE id=?').get(existing.data.id);
+  assert.equal((await api(route,'PUT',{date,unavailable:true},patient)).status,403);
+  assert.equal((await api(route,'PUT',{date,unavailable:true})).status,401);
+  assert.equal((await api(route,'PUT',{date,unavailable:true},admin)).status,200);
+  assert.deepEqual(db.prepare('SELECT * FROM appointments WHERE id=?').get(existing.data.id),original);
+  const calendar=(await api(route+'?month='+date.slice(0,7),'GET',null,patient)).data;
+  const selected=calendar.days.find(d=>d.date===date);
+  assert.equal(selected.status,'unavailable');assert.equal(selected.available_slots,0);
+  assert.equal('existing_appointments' in selected,false,'Patient response excludes appointment counts and identities');
+  const staffDay=(await api(route+'?month='+date.slice(0,7),'GET',null,owner)).data.days.find(d=>d.date===date);
+  assert.equal(staffDay.existing_appointments,1);
+  const slots=(await api('/slots?dentist=1&date='+date,'GET',null,patient)).data;
+  assert(slots.slots.every(s=>!s.available));assert.match(slots.unavailable_reason,/unavailable/);
+  assert.equal(slots.dentists.find(d=>d.id===1).available,false);
+  assert.equal(slots.dentists.find(d=>d.id===1).label,'Unavailable on this date');
+  assert.equal(slots.dentists.find(d=>d.id===2).available,true);
+  assert.equal((await api('/appointments','POST',{...book,time:'10:00'},patient)).status,409);
+  assert.equal((await api('/followups','POST',{...book,time:'10:00',patient_id:original.patient_id},admin)).status,409);
+  assert.equal((await api('/appointments/'+existing.data.id,'PATCH',{request:'Reschedule',date:next,time:'10:00'},patient)).status,200);
+  assert.equal((await api(route,'PUT',{date:next,unavailable:true},owner)).status,200);
+  assert.equal((await api('/appointments/'+existing.data.id,'PATCH',{resolve:'accept'},admin)).status,409);
+  assert.equal((await api('/appointments/'+existing.data.id,'PATCH',{propose:true,date,time:'10:00'},admin)).status,409);
+  assert.equal((await api('/slots?dentist=2&date='+date,'GET',null,patient)).data.slots.find(s=>s.time==='10:00').available,true);
+  assert.equal((await api(route,'PUT',{date,unavailable:false},owner)).status,200);
+  assert.equal((await api('/slots?dentist=1&date='+date,'GET',null,patient)).data.slots.find(s=>s.time==='10:00').available,true);
+  assert.equal((await api('/slots?dentist=1&date='+date,'GET',null,patient)).data.dentists.find(d=>d.id===1).available,true);
+  assert.equal(db.prepare('SELECT time FROM appointments WHERE id=?').get(existing.data.id).time,'09:00');
+  const proposedDate=day(53);
+  const visit=await api('/appointments','POST',{...book,dentist_id:3,date:day(50)},patient);
+  assert.equal(visit.status,201);
+  assert.equal((await api('/appointments/'+visit.data.id,'PATCH',{propose:true,date:proposedDate,time:'11:00'},admin)).status,200);
+  const proposal=db.prepare("SELECT id FROM reschedules WHERE appointment_id=? AND status='Pending'").get(visit.data.id);
+  await api('/dentists/3/calendar','PUT',{date:proposedDate,unavailable:true},owner);
+  assert.equal((await api('/reschedules/'+proposal.id,'PATCH',{decision:'accept'},patient)).status,409,'Patient acceptance rechecks date blocks created after the proposal');
+  assert.equal(db.prepare('SELECT date FROM appointments WHERE id=?').get(visit.data.id).date,day(50));
+});
+
+test('Calendar rejects invalid dates, respects pause and closed days, and reports fully booked dates',async()=>{
+  const route='/dentists/2/calendar',date=day(60);
+  for(const invalid of ['2026-02-30','nonsense',dateOffset(-1),dateOffset(91)])assert.equal((await api(route,'PUT',{date:invalid,unavailable:true},admin)).status,400);
+  assert.equal((await api(route,'PUT',{date,unavailable:'true'},admin)).status,400);
+  assert.equal((await api(route+'?month=2026-13','GET',null,patient)).status,400);
+  assert.equal((await api('/dentists/999/calendar?month='+date.slice(0,7),'GET',null,patient)).status,404);
+  assert.equal((await api(route,'PUT',{date,unavailable:true},admin)).status,200);
+  assert.equal((await api('/dentists/2','PATCH',{available:false},admin)).status,200);
+  assert.equal((await api(route,'PUT',{date,unavailable:false},admin)).status,200);
+  assert.equal((await api(route+'?month='+date.slice(0,7),'GET',null,patient)).data.days.find(d=>d.date===date).status,'paused');
+  await api('/dentists/2','PATCH',{available:true},admin);
+  const {slots}=await import('../server/server.js');
+  for(const time of slots)db.prepare("INSERT INTO appointments(patient_id,service_id,dentist_id,date,time,status) VALUES (2,1,2,?,?,'Approved')").run(date,time);
+  const calendar=(await api(route+'?month='+date.slice(0,7),'GET',null,patient)).data;
+  assert.equal(calendar.days.find(d=>d.date===date).status,'full');
+  assert(calendar.days.filter(d=>new Date(d.date+'T12:00:00').getDay()===0).every(d=>['closed','outside'].includes(d.status)));
+  const sunday=calendar.days.find(d=>d.status==='closed');
+  if(sunday)assert.equal((await api(route,'PUT',{date:sunday.date,unavailable:true},owner)).status,400);
+});

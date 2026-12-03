@@ -1,0 +1,48 @@
+digraph G { graph [rankdir=LR, splines=polyline, nodesep=0.44, ranksep=1.0, bgcolor=white, pad=0.4, fontname=Arial, fontsize=24, labelloc=t, label="B. Appointment booking and dentist availability\n\n"]; node [shape=box, style=rounded, fontname=Arial, fontsize=14, margin="0.18,0.13", color=black]; edge [fontname=Arial, fontsize=11, arrowsize=0.65, color=black];
+"start" [shape=circle,style=filled,fillcolor=black,width=0.18,height=0.18,fixedsize=true,label=""];
+"date" [shape=box,label="Patient\n────────────\nChoose appointment date"];
+"service" [shape=box,label="Patient\n────────────\nChoose dental service"];
+"dentist" [shape=box,label="Patient\n────────────\nChoose dentist"];
+"calculate" [shape=box,label="System\n────────────\nCalculate times using service\nduration and dentist availability"];
+"available" [shape=diamond,label="System\n────────────\nAny fitting time\navailable?"];
+"change" [shape=box,label="Patient\n────────────\nChange date, service or dentist"];
+"choose" [shape=box,label="Patient\n────────────\nChoose start/end time;\nenter optional clinic notes"];
+"review" [shape=box,label="Patient\n────────────\nReview and confirm request"];
+"recheck" [shape=diamond,label="System\n────────────\nSlot still available\nand duration unchanged?"];
+"retry" [shape=box,label="Patient\n────────────\nRefresh availability\nand choose another time"];
+"save" [shape=box,label="System\n────────────\nSave appointment as Pending\nwith reserved service duration"];
+"notify" [shape=box,label="System\n────────────\nNotify patient and, for a patient\nrequest, clinic staff/owner"];
+"track" [shape=box,label="Patient\n────────────\nView request in My appointments\nand await clinic decision"];
+"end" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+{ rank=same; "start"; "date"; "service"; }
+{ rank=same; "dentist"; "calculate"; "available"; "change"; }
+{ rank=same; "choose"; "review"; "recheck"; "retry"; }
+{ rank=same; "save"; "notify"; "track"; }
+{ rank=same; "end"; }
+"start" -> "date" [style=invis,weight=100];
+"date" -> "service" [style=invis,weight=100];
+"dentist" -> "calculate" [style=invis,weight=100];
+"calculate" -> "change" [style=invis,weight=100];
+"change" -> "available" [style=invis,weight=100];
+"choose" -> "review" [style=invis,weight=100];
+"review" -> "retry" [style=invis,weight=100];
+"retry" -> "recheck" [style=invis,weight=100];
+"save" -> "notify" [style=invis,weight=100];
+"notify" -> "track" [style=invis,weight=100];
+"start" -> "date" [label="",constraint=false];
+"date" -> "service" [label="",constraint=false];
+"service" -> "dentist" [label="",constraint=true];
+"dentist" -> "calculate" [label="",constraint=false];
+"calculate" -> "available" [label="",constraint=false];
+"available" -> "change" [label="No",constraint=false];
+"change" -> "date" [label="",constraint=false];
+"available" -> "choose" [label="Yes",constraint=true];
+"choose" -> "review" [label="",constraint=false];
+"review" -> "recheck" [label="",constraint=false];
+"recheck" -> "retry" [label="No",constraint=false];
+"retry" -> "date" [label="",constraint=false];
+"recheck" -> "save" [label="Yes",constraint=true];
+"save" -> "notify" [label="",constraint=false];
+"notify" -> "track" [label="",constraint=false];
+"track" -> "end" [label="",constraint=true];
+}

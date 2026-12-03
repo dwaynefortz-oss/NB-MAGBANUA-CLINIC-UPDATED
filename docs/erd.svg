@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3500" height="1840" viewBox="0 0 3500 1840">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111}.heading{font-size:28px;font-weight:700}.sub{font-size:17px;fill:#444}.entity{font-size:20px;font-weight:700}.field{font-size:17px}.key{font-size:12px;font-weight:700}.wire{fill:none;stroke:#222;stroke-width:1.5}.box{fill:white;stroke:#222;stroke-width:1.5}</style>
+<text x="55" y="44" class="heading">NB MAGBANUA DENTAL CLINIC</text>
+<text x="55" y="74" class="sub">Complete SQLite ERD / 18 tables / One unified diagram</text>
+<polyline class="wire"  points="380,439.5 620,439.5 620,466.5 760,466.5"/>
+<path class="wire" d="M388,431.5 L388,447.5"/>
+<circle cx="403" cy="439.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M760,474.5 L747,466.5"/>
+<path class="wire" d="M760,458.5 L747,466.5"/>
+<circle cx="737" cy="466.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="230,390 230,365 1610,365 1610,390"/>
+<path class="wire" d="M222,382 L238,382"/>
+<circle cx="230" cy="367" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M1602,390 L1610,377"/>
+<path class="wire" d="M1618,390 L1610,377"/>
+<circle cx="1610" cy="367" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="230,750 230,820 230,820 230,890"/>
+<path class="wire" d="M238,758 L222,758"/>
+<circle cx="230" cy="773" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M222,890 L230,877"/>
+<path class="wire" d="M238,890 L230,877"/>
+<circle cx="230" cy="867" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="650,358 650,340 910,340 910,390"/>
+<path class="wire" d="M642,350 L658,350"/>
+<circle cx="650" cy="335" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M902,390 L910,377"/>
+<path class="wire" d="M918,390 L910,377"/>
+<circle cx="910" cy="367" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="800,209.5 850,209.5 850,350 1810,350 1810,493.5 1760,493.5"/>
+<path class="wire" d="M808,201.5 L808,217.5"/>
+<circle cx="823" cy="209.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M1760,485.5 L1773,493.5"/>
+<path class="wire" d="M1760,501.5 L1773,493.5"/>
+<circle cx="1783" cy="493.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire" stroke-dasharray="7 5" points="1250,358 1250,345 1340,345 1340,763.5 1060,763.5"/>
+<path class="wire" d="M1242,350 L1258,350"/>
+<path class="wire" d="M1242,341 L1258,341"/>
+<path class="wire" d="M1060,755.5 L1073,763.5"/>
+<path class="wire" d="M1060,771.5 L1073,763.5"/>
+<circle cx="1083" cy="763.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire" stroke-dasharray="7 5" points="1400,209.5 1785,209.5 1785,601.5 1760,601.5"/>
+<path class="wire" d="M1408,201.5 L1408,217.5"/>
+<path class="wire" d="M1417,201.5 L1417,217.5"/>
+<path class="wire" d="M1760,593.5 L1773,601.5"/>
+<path class="wire" d="M1760,609.5 L1773,601.5"/>
+<circle cx="1783" cy="601.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="1060,439.5 1390,439.5 1390,574.5 1460,574.5"/>
+<path class="wire" d="M1068,431.5 L1068,447.5"/>
+<circle cx="1083" cy="439.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M1460,582.5 L1447,574.5"/>
+<path class="wire" d="M1460,566.5 L1447,574.5"/>
+<circle cx="1437" cy="574.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="910,777 910,840 910,840 910,890"/>
+<path class="wire" d="M918,785 L902,785"/>
+<path class="wire" d="M918,794 L902,794"/>
+<path class="wire" d="M902,890 L910,877"/>
+<path class="wire" d="M918,890 L910,877"/>
+<circle cx="910" cy="867" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="760,439.5 700,439.5 700,1074.5 380,1074.5"/>
+<path class="wire" d="M752,447.5 L752,431.5"/>
+<circle cx="737" cy="439.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M380,1066.5 L393,1074.5"/>
+<path class="wire" d="M380,1082.5 L393,1074.5"/>
+<circle cx="403" cy="1074.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="1400,209.5 1830,209.5 1830,939.5 1760,939.5"/>
+<path class="wire" d="M1408,201.5 L1408,217.5"/>
+<path class="wire" d="M1417,201.5 L1417,217.5"/>
+<path class="wire" d="M1760,931.5 L1773,939.5"/>
+<path class="wire" d="M1760,947.5 L1773,939.5"/>
+<circle cx="1783" cy="939.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="380,439.5 500,439.5 500,1185 1380,1185 1380,993.5 1460,993.5"/>
+<path class="wire" d="M388,431.5 L388,447.5"/>
+<path class="wire" d="M397,431.5 L397,447.5"/>
+<path class="wire" d="M1460,1001.5 L1447,993.5"/>
+<path class="wire" d="M1460,985.5 L1447,993.5"/>
+<circle cx="1437" cy="993.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="230,390 230,120 2260,120 2260,326.5 2350,326.5"/>
+<path class="wire" d="M222,382 L238,382"/>
+<circle cx="230" cy="367" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M2350,334.5 L2337,326.5"/>
+<path class="wire" d="M2350,318.5 L2337,326.5"/>
+<circle cx="2327" cy="326.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="230,390 230,100 2730,100 2730,326.5 2800,326.5"/>
+<path class="wire" d="M222,382 L238,382"/>
+<circle cx="230" cy="367" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M2800,334.5 L2787,326.5"/>
+<path class="wire" d="M2800,318.5 L2787,326.5"/>
+<circle cx="2777" cy="326.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="230,390 230,140 2300,140 2300,606.5 2350,606.5"/>
+<path class="wire" d="M222,382 L238,382"/>
+<path class="wire" d="M222,373 L238,373"/>
+<path class="wire" d="M2350,614.5 L2337,606.5"/>
+<path class="wire" d="M2350,598.5 L2337,606.5"/>
+<circle cx="2327" cy="606.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="80,439.5 50,439.5 50,1250 2730,1250 2730,606.5 2800,606.5"/>
+<path class="wire" d="M72,447.5 L72,431.5"/>
+<path class="wire" d="M63,447.5 L63,431.5"/>
+<path class="wire" d="M2800,614.5 L2787,606.5"/>
+<path class="wire" d="M2800,598.5 L2787,606.5"/>
+<circle cx="2777" cy="606.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<polyline class="wire"  points="80,439.5 30,439.5 30,1280 2760,1280 2760,633.5 2800,633.5"/>
+<path class="wire" d="M72,447.5 L72,431.5"/>
+<path class="wire" d="M63,447.5 L63,431.5"/>
+<path class="wire" d="M2800,641.5 L2787,633.5"/>
+<path class="wire" d="M2800,625.5 L2787,633.5"/>
+<circle cx="2777" cy="633.5" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<g><rect class="box" x="80" y="390" width="300" height="360"/>
+  <rect x="80" y="390" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="230" y="414" text-anchor="middle">users</text>
+  <path class="wire" d="M134,426 V750 M80,453 H380"/>
+<text class="key" x="107" y="445" text-anchor="middle">PK</text><text class="field" x="146" y="445">id</text>
+<text class="key" x="107" y="472" text-anchor="middle"></text><text class="field" x="146" y="472">name</text>
+<text class="key" x="107" y="499" text-anchor="middle">UK</text><text class="field" x="146" y="499">email</text>
+<text class="key" x="107" y="526" text-anchor="middle"></text><text class="field" x="146" y="526">phone</text>
+<text class="key" x="107" y="553" text-anchor="middle"></text><text class="field" x="146" y="553">password</text>
+<text class="key" x="107" y="580" text-anchor="middle"></text><text class="field" x="146" y="580">role</text>
+<text class="key" x="107" y="607" text-anchor="middle">UK</text><text class="field" x="146" y="607">username</text>
+<text class="key" x="107" y="634" text-anchor="middle"></text><text class="field" x="146" y="634">active</text>
+<text class="key" x="107" y="661" text-anchor="middle"></text><text class="field" x="146" y="661">is_owner</text>
+<text class="key" x="107" y="688" text-anchor="middle"></text><text class="field" x="146" y="688">is_patient</text>
+<text class="key" x="107" y="715" text-anchor="middle"></text><text class="field" x="146" y="715">profile_photo</text>
+<text class="key" x="107" y="742" text-anchor="middle"></text><text class="field" x="146" y="742">photo_version</text>
+</g>
+<g><rect class="box" x="760" y="390" width="300" height="387"/>
+  <rect x="760" y="390" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="910" y="414" text-anchor="middle">appointments</text>
+  <path class="wire" d="M814,426 V777 M760,453 H1060"/>
+<text class="key" x="787" y="445" text-anchor="middle">PK</text><text class="field" x="826" y="445">id</text>
+<text class="key" x="787" y="472" text-anchor="middle">FK</text><text class="field" x="826" y="472">patient_id</text>
+<text class="key" x="787" y="499" text-anchor="middle">FK</text><text class="field" x="826" y="499">service_id</text>
+<text class="key" x="787" y="526" text-anchor="middle"></text><text class="field" x="826" y="526">date</text>
+<text class="key" x="787" y="553" text-anchor="middle"></text><text class="field" x="826" y="553">time</text>
+<text class="key" x="787" y="580" text-anchor="middle"></text><text class="field" x="826" y="580">status</text>
+<text class="key" x="787" y="607" text-anchor="middle"></text><text class="field" x="826" y="607">duration</text>
+<text class="key" x="787" y="634" text-anchor="middle"></text><text class="field" x="826" y="634">rejection_reason</text>
+<text class="key" x="787" y="661" text-anchor="middle"></text><text class="field" x="826" y="661">notes</text>
+<text class="key" x="787" y="688" text-anchor="middle"></text><text class="field" x="826" y="688">request</text>
+<text class="key" x="787" y="715" text-anchor="middle"></text><text class="field" x="826" y="715">requested_date</text>
+<text class="key" x="787" y="742" text-anchor="middle"></text><text class="field" x="826" y="742">requested_time</text>
+<text class="key" x="787" y="769" text-anchor="middle">REF</text><text class="field" x="826" y="769">dentist_id</text>
+</g>
+<g><rect class="box" x="500" y="160" width="300" height="198"/>
+  <rect x="500" y="160" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="650" y="184" text-anchor="middle">services</text>
+  <path class="wire" d="M554,196 V358 M500,223 H800"/>
+<text class="key" x="527" y="215" text-anchor="middle">PK</text><text class="field" x="566" y="215">id</text>
+<text class="key" x="527" y="242" text-anchor="middle"></text><text class="field" x="566" y="242">name</text>
+<text class="key" x="527" y="269" text-anchor="middle"></text><text class="field" x="566" y="269">duration</text>
+<text class="key" x="527" y="296" text-anchor="middle"></text><text class="field" x="566" y="296">price</text>
+<text class="key" x="527" y="323" text-anchor="middle"></text><text class="field" x="566" y="323">description</text>
+<text class="key" x="527" y="350" text-anchor="middle"></text><text class="field" x="566" y="350">archived</text>
+</g>
+<g><rect class="box" x="1100" y="160" width="300" height="198"/>
+  <rect x="1100" y="160" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="1250" y="184" text-anchor="middle">dentists</text>
+  <path class="wire" d="M1154,196 V358 M1100,223 H1400"/>
+<text class="key" x="1127" y="215" text-anchor="middle">PK</text><text class="field" x="1166" y="215">id</text>
+<text class="key" x="1127" y="242" text-anchor="middle"></text><text class="field" x="1166" y="242">name</text>
+<text class="key" x="1127" y="269" text-anchor="middle"></text><text class="field" x="1166" y="269">specialty</text>
+<text class="key" x="1127" y="296" text-anchor="middle"></text><text class="field" x="1166" y="296">bio</text>
+<text class="key" x="1127" y="323" text-anchor="middle"></text><text class="field" x="1166" y="323">available</text>
+<text class="key" x="1127" y="350" text-anchor="middle"></text><text class="field" x="1166" y="350">archived</text>
+</g>
+<g><rect class="box" x="1460" y="890" width="300" height="144"/>
+  <rect x="1460" y="890" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="1610" y="914" text-anchor="middle">dentist_unavailable_dates</text>
+  <path class="wire" d="M1514,926 V1034 M1460,953 H1760"/>
+<text class="key" x="1487" y="945" text-anchor="middle">PK, FK</text><text class="field" x="1526" y="945">dentist_id</text>
+<text class="key" x="1487" y="972" text-anchor="middle">PK</text><text class="field" x="1526" y="972">date</text>
+<text class="key" x="1487" y="999" text-anchor="middle">FK</text><text class="field" x="1526" y="999">updated_by</text>
+<text class="key" x="1487" y="1026" text-anchor="middle"></text><text class="field" x="1526" y="1026">updated_at</text>
+</g>
+<g><rect class="box" x="1460" y="390" width="300" height="279"/>
+  <rect x="1460" y="390" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="1610" y="414" text-anchor="middle">followups</text>
+  <path class="wire" d="M1514,426 V669 M1460,453 H1760"/>
+<text class="key" x="1487" y="445" text-anchor="middle">PK</text><text class="field" x="1526" y="445">id</text>
+<text class="key" x="1487" y="472" text-anchor="middle">FK</text><text class="field" x="1526" y="472">patient_id</text>
+<text class="key" x="1487" y="499" text-anchor="middle">FK</text><text class="field" x="1526" y="499">service_id</text>
+<text class="key" x="1487" y="526" text-anchor="middle"></text><text class="field" x="1526" y="526">date</text>
+<text class="key" x="1487" y="553" text-anchor="middle"></text><text class="field" x="1526" y="553">note</text>
+<text class="key" x="1487" y="580" text-anchor="middle">FK</text><text class="field" x="1526" y="580">appointment_id</text>
+<text class="key" x="1487" y="607" text-anchor="middle">REF</text><text class="field" x="1526" y="607">dentist_id</text>
+<text class="key" x="1487" y="634" text-anchor="middle"></text><text class="field" x="1526" y="634">time</text>
+<text class="key" x="1487" y="661" text-anchor="middle"></text><text class="field" x="1526" y="661">withdrawn</text>
+</g>
+<g><rect class="box" x="760" y="890" width="300" height="252"/>
+  <rect x="760" y="890" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="910" y="914" text-anchor="middle">reschedules</text>
+  <path class="wire" d="M814,926 V1142 M760,953 H1060"/>
+<text class="key" x="787" y="945" text-anchor="middle">PK</text><text class="field" x="826" y="945">id</text>
+<text class="key" x="787" y="972" text-anchor="middle">FK</text><text class="field" x="826" y="972">appointment_id</text>
+<text class="key" x="787" y="999" text-anchor="middle"></text><text class="field" x="826" y="999">actor</text>
+<text class="key" x="787" y="1026" text-anchor="middle"></text><text class="field" x="826" y="1026">date</text>
+<text class="key" x="787" y="1053" text-anchor="middle"></text><text class="field" x="826" y="1053">time</text>
+<text class="key" x="787" y="1080" text-anchor="middle"></text><text class="field" x="826" y="1080">note</text>
+<text class="key" x="787" y="1107" text-anchor="middle"></text><text class="field" x="826" y="1107">status</text>
+<text class="key" x="787" y="1134" text-anchor="middle"></text><text class="field" x="826" y="1134">created</text>
+</g>
+<g><rect class="box" x="80" y="890" width="300" height="198"/>
+  <rect x="80" y="890" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="230" y="914" text-anchor="middle">notifications</text>
+  <path class="wire" d="M134,926 V1088 M80,953 H380"/>
+<text class="key" x="107" y="945" text-anchor="middle">PK</text><text class="field" x="146" y="945">id</text>
+<text class="key" x="107" y="972" text-anchor="middle">FK</text><text class="field" x="146" y="972">user_id</text>
+<text class="key" x="107" y="999" text-anchor="middle"></text><text class="field" x="146" y="999">message</text>
+<text class="key" x="107" y="1026" text-anchor="middle"></text><text class="field" x="146" y="1026">created</text>
+<text class="key" x="107" y="1053" text-anchor="middle"></text><text class="field" x="146" y="1053">seen</text>
+<text class="key" x="107" y="1080" text-anchor="middle">FK</text><text class="field" x="146" y="1080">appointment_id</text>
+</g>
+<g><rect class="box" x="2350" y="250" width="300" height="117"/>
+  <rect x="2350" y="250" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2500" y="274" text-anchor="middle">sessions</text>
+  <path class="wire" d="M2404,286 V367 M2350,313 H2650"/>
+<text class="key" x="2377" y="305" text-anchor="middle">PK</text><text class="field" x="2416" y="305">token</text>
+<text class="key" x="2377" y="332" text-anchor="middle">FK</text><text class="field" x="2416" y="332">user_id</text>
+<text class="key" x="2377" y="359" text-anchor="middle"></text><text class="field" x="2416" y="359">expires</text>
+</g>
+<g><rect class="box" x="2800" y="250" width="300" height="117"/>
+  <rect x="2800" y="250" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2950" y="274" text-anchor="middle">resets</text>
+  <path class="wire" d="M2854,286 V367 M2800,313 H3100"/>
+<text class="key" x="2827" y="305" text-anchor="middle">PK</text><text class="field" x="2866" y="305">token</text>
+<text class="key" x="2827" y="332" text-anchor="middle">FK</text><text class="field" x="2866" y="332">user_id</text>
+<text class="key" x="2827" y="359" text-anchor="middle"></text><text class="field" x="2866" y="359">expires</text>
+</g>
+<g><rect class="box" x="2350" y="530" width="300" height="171"/>
+  <rect x="2350" y="530" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2500" y="554" text-anchor="middle">password_authorizations</text>
+  <path class="wire" d="M2404,566 V701 M2350,593 H2650"/>
+<text class="key" x="2377" y="585" text-anchor="middle">PK</text><text class="field" x="2416" y="585">id</text>
+<text class="key" x="2377" y="612" text-anchor="middle">FK</text><text class="field" x="2416" y="612">user_id</text>
+<text class="key" x="2377" y="639" text-anchor="middle"></text><text class="field" x="2416" y="639">password_version</text>
+<text class="key" x="2377" y="666" text-anchor="middle"></text><text class="field" x="2416" y="666">session_hash</text>
+<text class="key" x="2377" y="693" text-anchor="middle"></text><text class="field" x="2416" y="693">expires</text>
+</g>
+<g><rect class="box" x="2800" y="530" width="300" height="198"/>
+  <rect x="2800" y="530" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2950" y="554" text-anchor="middle">account_role_changes</text>
+  <path class="wire" d="M2854,566 V728 M2800,593 H3100"/>
+<text class="key" x="2827" y="585" text-anchor="middle">PK</text><text class="field" x="2866" y="585">id</text>
+<text class="key" x="2827" y="612" text-anchor="middle">FK</text><text class="field" x="2866" y="612">actor_id</text>
+<text class="key" x="2827" y="639" text-anchor="middle">FK</text><text class="field" x="2866" y="639">target_id</text>
+<text class="key" x="2827" y="666" text-anchor="middle"></text><text class="field" x="2866" y="666">previous_role</text>
+<text class="key" x="2827" y="693" text-anchor="middle"></text><text class="field" x="2866" y="693">new_role</text>
+<text class="key" x="2827" y="720" text-anchor="middle"></text><text class="field" x="2866" y="720">created</text>
+</g>
+<g><rect class="box" x="1950" y="900" width="300" height="333"/>
+  <rect x="1950" y="900" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2100" y="924" text-anchor="middle">email_verifications</text>
+  <path class="wire" d="M2004,936 V1233 M1950,963 H2250"/>
+<text class="key" x="1977" y="955" text-anchor="middle">PK</text><text class="field" x="2016" y="955">id</text>
+<text class="key" x="1977" y="982" text-anchor="middle"></text><text class="field" x="2016" y="982">purpose</text>
+<text class="key" x="1977" y="1009" text-anchor="middle"></text><text class="field" x="2016" y="1009">email</text>
+<text class="key" x="1977" y="1036" text-anchor="middle"></text><text class="field" x="2016" y="1036">payload</text>
+<text class="key" x="1977" y="1063" text-anchor="middle"></text><text class="field" x="2016" y="1063">code_hash</text>
+<text class="key" x="1977" y="1090" text-anchor="middle"></text><text class="field" x="2016" y="1090">expires</text>
+<text class="key" x="1977" y="1117" text-anchor="middle"></text><text class="field" x="2016" y="1117">attempts</text>
+<text class="key" x="1977" y="1144" text-anchor="middle"></text><text class="field" x="2016" y="1144">sent</text>
+<text class="key" x="1977" y="1171" text-anchor="middle"></text><text class="field" x="2016" y="1171">resends</text>
+<text class="key" x="1977" y="1198" text-anchor="middle"></text><text class="field" x="2016" y="1198">created</text>
+<text class="key" x="1977" y="1225" text-anchor="middle"></text><text class="field" x="2016" y="1225">ready</text>
+</g>
+<g><rect class="box" x="2350" y="1500" width="300" height="117"/>
+  <rect x="2350" y="1500" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2500" y="1524" text-anchor="middle">credential_attempts</text>
+  <path class="wire" d="M2404,1536 V1617 M2350,1563 H2650"/>
+<text class="key" x="2377" y="1555" text-anchor="middle">PK</text><text class="field" x="2416" y="1555">key</text>
+<text class="key" x="2377" y="1582" text-anchor="middle"></text><text class="field" x="2416" y="1582">count</text>
+<text class="key" x="2377" y="1609" text-anchor="middle"></text><text class="field" x="2416" y="1609">expires</text>
+</g>
+<g><rect class="box" x="2800" y="1500" width="300" height="90"/>
+  <rect x="2800" y="1500" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2950" y="1524" text-anchor="middle">app_migrations</text>
+  <path class="wire" d="M2854,1536 V1590 M2800,1563 H3100"/>
+<text class="key" x="2827" y="1555" text-anchor="middle">PK</text><text class="field" x="2866" y="1555">name</text>
+<text class="key" x="2827" y="1582" text-anchor="middle"></text><text class="field" x="2866" y="1582">created</text>
+</g>
+<g><rect class="box" x="2350" y="900" width="300" height="279"/>
+  <rect x="2350" y="900" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2500" y="924" text-anchor="middle">google_verifications</text>
+  <path class="wire" d="M2404,936 V1179 M2350,963 H2650"/>
+<text class="key" x="2377" y="955" text-anchor="middle">PK</text><text class="field" x="2416" y="955">state_hash</text>
+<text class="key" x="2377" y="982" text-anchor="middle"></text><text class="field" x="2416" y="982">browser_hash</text>
+<text class="key" x="2377" y="1009" text-anchor="middle"></text><text class="field" x="2416" y="1009">nonce</text>
+<text class="key" x="2377" y="1036" text-anchor="middle"></text><text class="field" x="2416" y="1036">verifier</text>
+<text class="key" x="2377" y="1063" text-anchor="middle"></text><text class="field" x="2416" y="1063">email</text>
+<text class="key" x="2377" y="1090" text-anchor="middle"></text><text class="field" x="2416" y="1090">purpose</text>
+<text class="key" x="2377" y="1117" text-anchor="middle"></text><text class="field" x="2416" y="1117">user_id</text>
+<text class="key" x="2377" y="1144" text-anchor="middle"></text><text class="field" x="2416" y="1144">session_hash</text>
+<text class="key" x="2377" y="1171" text-anchor="middle"></text><text class="field" x="2416" y="1171">expires</text>
+</g>
+<g><rect class="box" x="2800" y="900" width="300" height="387"/>
+  <rect x="2800" y="900" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2950" y="924" text-anchor="middle">verification_challenges</text>
+  <path class="wire" d="M2854,936 V1287 M2800,963 H3100"/>
+<text class="key" x="2827" y="955" text-anchor="middle">PK</text><text class="field" x="2866" y="955">id</text>
+<text class="key" x="2827" y="982" text-anchor="middle"></text><text class="field" x="2866" y="982">purpose</text>
+<text class="key" x="2827" y="1009" text-anchor="middle"></text><text class="field" x="2866" y="1009">email</text>
+<text class="key" x="2827" y="1036" text-anchor="middle"></text><text class="field" x="2866" y="1036">name</text>
+<text class="key" x="2827" y="1063" text-anchor="middle"></text><text class="field" x="2866" y="1063">phone</text>
+<text class="key" x="2827" y="1090" text-anchor="middle"></text><text class="field" x="2866" y="1090">user_id</text>
+<text class="key" x="2827" y="1117" text-anchor="middle"></text><text class="field" x="2866" y="1117">session_hash</text>
+<text class="key" x="2827" y="1144" text-anchor="middle"></text><text class="field" x="2866" y="1144">google_sub</text>
+<text class="key" x="2827" y="1171" text-anchor="middle"></text><text class="field" x="2866" y="1171">code_hash</text>
+<text class="key" x="2827" y="1198" text-anchor="middle"></text><text class="field" x="2866" y="1198">expires</text>
+<text class="key" x="2827" y="1225" text-anchor="middle"></text><text class="field" x="2866" y="1225">attempts</text>
+<text class="key" x="2827" y="1252" text-anchor="middle"></text><text class="field" x="2866" y="1252">verified</text>
+<text class="key" x="2827" y="1279" text-anchor="middle"></text><text class="field" x="2866" y="1279">last_sent</text>
+</g>
+<g><rect class="box" x="1950" y="1500" width="300" height="117"/>
+  <rect x="1950" y="1500" width="300" height="36" fill="#acd5e8" stroke="#222" stroke-width="1.5"/>
+  <text class="entity" x="2100" y="1524" text-anchor="middle">verification_limits</text>
+  <path class="wire" d="M2004,1536 V1617 M1950,1563 H2250"/>
+<text class="key" x="1977" y="1555" text-anchor="middle">PK</text><text class="field" x="2016" y="1555">key</text>
+<text class="key" x="1977" y="1582" text-anchor="middle"></text><text class="field" x="2016" y="1582">count</text>
+<text class="key" x="1977" y="1609" text-anchor="middle"></text><text class="field" x="2016" y="1609">expires</text>
+</g>
+<rect class="box" x="80" y="1320" width="360" height="265"/>
+<text class="entity" x="260" y="1352" text-anchor="middle">Reading the diagram</text>
+<path class="wire" d="M100,1383 H170"/><text class="field" x="190" y="1389">Exactly one</text>
+<path class="wire" d="M162,1391 L162,1375"/>
+<path class="wire" d="M153,1391 L153,1375"/>
+<path class="wire" d="M100,1420 H170"/><text class="field" x="190" y="1426">Zero or one</text>
+<path class="wire" d="M162,1428 L162,1412"/>
+<circle cx="147" cy="1420" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<path class="wire" d="M100,1457 H170"/><text class="field" x="190" y="1463">Zero or many</text>
+<path class="wire" d="M170,1465 L157,1457"/>
+<path class="wire" d="M170,1449 L157,1457"/>
+<circle cx="147" cy="1457" r="5.5" fill="white" stroke="#222" stroke-width="1.5"/>
+<text class="sub" x="100" y="1504">PK: primary / FK: foreign</text>
+<text class="sub" x="100" y="1529">UK: unique / REF: application link</text>
+<text class="sub" x="100" y="1554">Dashed: dentist application links</text>
+<text class="entity" x="520" y="1352">SCHEMA NOTES</text>
+<text class="sub" x="520" y="1390">Patients, staff, and the owner share users.</text>
+<text class="sub" x="520" y="1420">Circles reflect nullable database references; application validation can be stricter.</text>
+<text class="sub" x="520" y="1450">Date blocks have the composite primary key: dentist_id + date.</text>
+<text class="sub" x="520" y="1480">appointments.duration preserves the time reserved when the appointment was booked.</text>
+<text class="sub" x="520" y="1510">rejection_reason explains declined requests; archived hides catalogue entries from new bookings.</text>
+<text class="sub" x="520" y="1540">email_verifications stores temporary OTP challenges; JSON identities are not declared foreign keys.</text>
+<text class="sub" x="55" y="1740">Active appointments (Pending / Approved): unique start times per dentist and patient, plus database triggers preventing duration overlaps.</text>
+<text class="sub" x="55" y="1620">Legacy verification tables: google_verifications, verification_challenges, verification_limits. They remain in SQLite but are not used by the current flow.</text>
+<text class="sub" x="55" y="1650">resets also remains for compatibility. Current OTP recovery uses email_verifications and password_authorizations.</text>
+<text class="sub" x="55" y="1770">18 tables / 17 relationships. Every entity appears once. Fields verified against read-only database metadata.</text>
+<text class="sub" x="55" y="1810">Sources: server/database.js + server/account-access.js + docs/erd.mmd / Regenerate: node scripts/generate-erd.mjs</text></svg>

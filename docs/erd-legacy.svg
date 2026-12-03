@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000"><rect width="100%" height="100%" fill="white"/><style>text{font-family:Arial;fill:#111}.title{font-size:30px;font-weight:bold}.body{font-size:22px}.head{font-size:25px;font-weight:bold}</style><text x="60" y="60" class="title">LEGACY TABLES — EXISTING DATABASE APPENDIX</text><text x="60" y="105" class="body">These three tables remain in SQLite but are not used by the current account-verification flow.</text>
+<rect x="60" y="180" width="520" height="374" fill="white" stroke="#333"/><rect x="60" y="180" width="520" height="50" fill="#e5e8eb" stroke="#333"/><text x="320" y="214" class="head" text-anchor="middle">google_verifications</text>
+<text x="76" y="258" class="body">PK</text><text x="140" y="258" class="body">state_hash</text><text x="460" y="258" class="body">TEXT</text>
+<text x="76" y="294" class="body"></text><text x="140" y="294" class="body">browser_hash</text><text x="460" y="294" class="body">TEXT</text>
+<text x="76" y="330" class="body"></text><text x="140" y="330" class="body">nonce</text><text x="460" y="330" class="body">TEXT</text>
+<text x="76" y="366" class="body"></text><text x="140" y="366" class="body">verifier</text><text x="460" y="366" class="body">TEXT</text>
+<text x="76" y="402" class="body"></text><text x="140" y="402" class="body">email</text><text x="460" y="402" class="body">TEXT</text>
+<text x="76" y="438" class="body"></text><text x="140" y="438" class="body">purpose</text><text x="460" y="438" class="body">TEXT</text>
+<text x="76" y="474" class="body"></text><text x="140" y="474" class="body">user_id</text><text x="460" y="474" class="body">INTEGER</text>
+<text x="76" y="510" class="body"></text><text x="140" y="510" class="body">session_hash</text><text x="460" y="510" class="body">TEXT</text>
+<text x="76" y="546" class="body"></text><text x="140" y="546" class="body">expires</text><text x="460" y="546" class="body">INTEGER</text>
+<rect x="640" y="180" width="520" height="518" fill="white" stroke="#333"/><rect x="640" y="180" width="520" height="50" fill="#e5e8eb" stroke="#333"/><text x="900" y="214" class="head" text-anchor="middle">verification_challenges</text>
+<text x="656" y="258" class="body">PK</text><text x="720" y="258" class="body">id</text><text x="1040" y="258" class="body">TEXT</text>
+<text x="656" y="294" class="body"></text><text x="720" y="294" class="body">purpose</text><text x="1040" y="294" class="body">TEXT</text>
+<text x="656" y="330" class="body"></text><text x="720" y="330" class="body">email</text><text x="1040" y="330" class="body">TEXT</text>
+<text x="656" y="366" class="body"></text><text x="720" y="366" class="body">name</text><text x="1040" y="366" class="body">TEXT</text>
+<text x="656" y="402" class="body"></text><text x="720" y="402" class="body">phone</text><text x="1040" y="402" class="body">TEXT</text>
+<text x="656" y="438" class="body"></text><text x="720" y="438" class="body">user_id</text><text x="1040" y="438" class="body">INTEGER</text>
+<text x="656" y="474" class="body"></text><text x="720" y="474" class="body">session_hash</text><text x="1040" y="474" class="body">TEXT</text>
+<text x="656" y="510" class="body"></text><text x="720" y="510" class="body">google_sub</text><text x="1040" y="510" class="body">TEXT</text>
+<text x="656" y="546" class="body"></text><text x="720" y="546" class="body">code_hash</text><text x="1040" y="546" class="body">TEXT</text>
+<text x="656" y="582" class="body"></text><text x="720" y="582" class="body">expires</text><text x="1040" y="582" class="body">INTEGER</text>
+<text x="656" y="618" class="body"></text><text x="720" y="618" class="body">attempts</text><text x="1040" y="618" class="body">INTEGER</text>
+<text x="656" y="654" class="body"></text><text x="720" y="654" class="body">verified</text><text x="1040" y="654" class="body">INTEGER</text>
+<text x="656" y="690" class="body"></text><text x="720" y="690" class="body">last_sent</text><text x="1040" y="690" class="body">INTEGER</text>
+<rect x="1220" y="180" width="520" height="158" fill="white" stroke="#333"/><rect x="1220" y="180" width="520" height="50" fill="#e5e8eb" stroke="#333"/><text x="1480" y="214" class="head" text-anchor="middle">verification_limits</text>
+<text x="1236" y="258" class="body">PK</text><text x="1300" y="258" class="body">key</text><text x="1620" y="258" class="body">TEXT</text>
+<text x="1236" y="294" class="body"></text><text x="1300" y="294" class="body">count</text><text x="1620" y="294" class="body">INTEGER</text>
+<text x="1236" y="330" class="body"></text><text x="1300" y="330" class="body">expires</text><text x="1620" y="330" class="body">INTEGER</text>
+<text x="60" y="800" class="body">No declared foreign keys exist on these legacy tables. Their user_id fields are not SQLite FK constraints.</text><text x="60" y="845" class="body">Current OTP verification: email_verifications + password_authorizations. See the main ERD.</text><text x="60" y="890" class="body">Complete database inventory: 15 application-defined tables + 3 legacy tables = 18 existing tables.</text></svg>

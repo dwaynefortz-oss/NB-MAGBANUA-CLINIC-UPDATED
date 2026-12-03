@@ -1,0 +1,96 @@
+digraph G { graph [rankdir=LR, splines=polyline, nodesep=0.44, ranksep=1.0, bgcolor=white, pad=0.4, fontname=Arial, fontsize=24, labelloc=t, label="A. Registration, login and password management\n\n"]; node [shape=box, style=rounded, fontname=Arial, fontsize=14, margin="0.18,0.13", color=black]; edge [fontname=Arial, fontsize=11, arrowsize=0.65, color=black];
+"start" [shape=circle,style=filled,fillcolor=black,width=0.18,height=0.18,fixedsize=true,label=""];
+"action" [shape=diamond,label="Account holder\n────────────\nSelect\naction"];
+"register" [shape=box,label="Account holder\n────────────\nFill patient registration form,\nincluding password and confirmation"];
+"details" [shape=diamond,label="System\n────────────\nRegistration\nvalid?"];
+"fixdetails" [shape=box,label="Account holder\n────────────\nCorrect registration details"];
+"sendreg" [shape=box,label="System\n────────────\nSend registration OTP by email"];
+"codereg" [shape=box,label="Account holder\n────────────\nEnter registration OTP"];
+"validreg" [shape=diamond,label="System\n────────────\nOTP\nvalid?"];
+"retryreg" [shape=box,label="Account holder\n────────────\nRetry code or request resend"];
+"created" [shape=box,label="System\n────────────\nCreate active patient account"];
+"login" [shape=box,label="Account holder\n────────────\nEnter login username/email\nand password"];
+"validlogin" [shape=diamond,label="System\n────────────\nCredentials\nvalid?"];
+"forgot" [shape=diamond,label="Account holder\n────────────\nForgot\npassword?"];
+"dashboard" [shape=box,label="System\n────────────\nOpen dashboard for account role"];
+"endlogin" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+"email" [shape=box,label="Account holder\n────────────\nEnter registered email"];
+"sendreset" [shape=box,label="System\n────────────\nSend password-reset OTP\nto eligible registered email"];
+"codereset" [shape=box,label="Account holder\n────────────\nEnter password-reset OTP"];
+"validreset" [shape=diamond,label="System\n────────────\nOTP and applicable\nsession valid?"];
+"retryreset" [shape=box,label="Account holder\n────────────\nRetry / resend code; restart\nif session has expired"];
+"new" [shape=box,label="Account holder\n────────────\nEnter new password\nand confirmation"];
+"validnew" [shape=diamond,label="System\n────────────\nNew password\nvalid?"];
+"fixnew" [shape=box,label="Account holder\n────────────\nCorrect new password"];
+"save" [shape=box,label="System\n────────────\nSave new password; invalidate\nold sessions and reset authorization"];
+"return" [shape=box,label="Account holder\n────────────\nReturn to sign in"];
+"current" [shape=box,label="Account holder\n────────────\nFrom profile: enter registered\nemail and current password"];
+"match" [shape=diamond,label="System\n────────────\nMatches signed-in\naccount?"];
+"fixcurrent" [shape=box,label="Account holder\n────────────\nCorrect email/current password\nor select Forgot password?"];
+{ rank=same; "start"; "action"; "register"; }
+{ rank=same; "details"; "fixdetails"; "sendreg"; "codereg"; }
+{ rank=same; "validreg"; "retryreg"; "created"; "login"; }
+{ rank=same; "validlogin"; "forgot"; "dashboard"; "endlogin"; "email"; }
+{ rank=same; "sendreset"; "codereset"; "validreset"; "retryreset"; }
+{ rank=same; "new"; "validnew"; "fixnew"; "save"; }
+{ rank=same; "return"; "current"; "match"; "fixcurrent"; }
+"start" -> "action" [style=invis,weight=100];
+"action" -> "register" [style=invis,weight=100];
+"fixdetails" -> "details" [style=invis,weight=100];
+"details" -> "sendreg" [style=invis,weight=100];
+"sendreg" -> "codereg" [style=invis,weight=100];
+"retryreg" -> "validreg" [style=invis,weight=100];
+"validreg" -> "created" [style=invis,weight=100];
+"created" -> "login" [style=invis,weight=100];
+"validlogin" -> "forgot" [style=invis,weight=100];
+"forgot" -> "dashboard" [style=invis,weight=100];
+"dashboard" -> "email" [style=invis,weight=100];
+"email" -> "endlogin" [style=invis,weight=100];
+"sendreset" -> "codereset" [style=invis,weight=100];
+"codereset" -> "retryreset" [style=invis,weight=100];
+"retryreset" -> "validreset" [style=invis,weight=100];
+"new" -> "fixnew" [style=invis,weight=100];
+"fixnew" -> "validnew" [style=invis,weight=100];
+"validnew" -> "save" [style=invis,weight=100];
+"return" -> "current" [style=invis,weight=100];
+"current" -> "fixcurrent" [style=invis,weight=100];
+"fixcurrent" -> "match" [style=invis,weight=100];
+"start" -> "action" [label="",constraint=false];
+"action" -> "register" [label="Register",constraint=false];
+"action" -> "login" [label="Sign in",constraint=true];
+"action" -> "email" [label="Forgot password?",constraint=true];
+"action" -> "current" [label="Profile change",constraint=true];
+"register" -> "details" [label="",constraint=true];
+"details" -> "fixdetails" [label="No",constraint=false];
+"fixdetails" -> "register" [label="",constraint=false];
+"details" -> "sendreg" [label="Yes",constraint=false];
+"sendreg" -> "codereg" [label="",constraint=false];
+"codereg" -> "validreg" [label="",constraint=true];
+"validreg" -> "retryreg" [label="No",constraint=false];
+"retryreg" -> "codereg" [label="",constraint=false];
+"validreg" -> "created" [label="Yes",constraint=false];
+"created" -> "login" [label="",constraint=false];
+"login" -> "validlogin" [label="",constraint=true];
+"validlogin" -> "dashboard" [label="Yes",constraint=false];
+"dashboard" -> "endlogin" [label="",constraint=false];
+"validlogin" -> "forgot" [label="No",constraint=false];
+"forgot" -> "login" [label="No",constraint=false];
+"forgot" -> "email" [label="Yes",constraint=false];
+"email" -> "sendreset" [label="",constraint=true];
+"sendreset" -> "codereset" [label="",constraint=false];
+"codereset" -> "validreset" [label="",constraint=false];
+"validreset" -> "retryreset" [label="No",constraint=false];
+"retryreset" -> "codereset" [label="",constraint=false];
+"validreset" -> "new" [label="Yes",constraint=true];
+"new" -> "validnew" [label="",constraint=false];
+"validnew" -> "fixnew" [label="No",constraint=false];
+"fixnew" -> "new" [label="",constraint=false];
+"validnew" -> "save" [label="Yes",constraint=false];
+"save" -> "return" [label="",constraint=true];
+"return" -> "login" [label="",constraint=false];
+"current" -> "match" [label="",constraint=false];
+"match" -> "fixcurrent" [label="No",constraint=false];
+"fixcurrent" -> "current" [label="",constraint=false];
+"match" -> "sendreset" [label="Yes",constraint=false];
+"fixcurrent" -> "email" [label="",constraint=false];
+}

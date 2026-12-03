@@ -1,0 +1,186 @@
+%% NB MAGBANUA DENTAL CLINIC — current schema, including additive migrations.
+%% Sources: server/database.js and server/account-access.js.
+%% Complete installed schema: 15 application-defined tables and 3 legacy tables.
+%% All 18 tables appear together in the unified erd.svg / erd.png.
+%% Nullable SQLite foreign keys use zero-or-one parent cardinality.
+%% dentist_id links are application relationships, not declared SQLite FKs.
+%% Styled exports: erd.svg and erd.png. Regenerate with node scripts/generate-erd.mjs.
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#acd5e8", "primaryTextColor": "#111111", "primaryBorderColor": "#222222", "lineColor": "#222222", "background": "#ffffff"}}}%%
+erDiagram
+    direction LR
+    users |o--o{ appointments : "patient_id"
+    services |o--o{ appointments : "service_id"
+    dentists ||..o{ appointments : "dentist_id (application link)"
+    users |o--o{ followups : "patient_id"
+    services |o--o{ followups : "service_id"
+    dentists ||..o{ followups : "dentist_id (application link)"
+    appointments |o--o{ followups : "appointment_id"
+    appointments ||--o{ reschedules : "appointment_id"
+    users |o--o{ notifications : "user_id"
+    appointments |o--o{ notifications : "appointment_id"
+    users |o--o{ sessions : "user_id"
+    users |o--o{ resets : "user_id"
+    users ||--o{ password_authorizations : "user_id"
+    users ||--o{ account_role_changes : "actor_id"
+    users ||--o{ account_role_changes : "target_id"
+    dentists ||--o{ dentist_unavailable_dates : "dentist_id"
+    users ||--o{ dentist_unavailable_dates : "updated_by"
+
+    users {
+        INTEGER id PK
+        TEXT name
+        TEXT email UK
+        TEXT phone
+        TEXT password "Salted password hash"
+        TEXT role "patient or admin"
+        TEXT username UK "Nullable; case-insensitive"
+        INTEGER active
+        INTEGER is_owner "Protected clinic owner flag"
+        INTEGER is_patient "Patient identity survives promotion"
+        BLOB profile_photo
+        TEXT photo_version
+    }
+    appointments {
+        INTEGER id PK
+        INTEGER patient_id FK
+        INTEGER service_id FK
+        TEXT date
+        TEXT time
+        TEXT status "Pending, Approved, Rejected, Cancelled, Completed"
+        INTEGER duration "Saved reservation in minutes"
+        TEXT rejection_reason
+        TEXT notes
+        TEXT request
+        TEXT requested_date
+        TEXT requested_time
+        INTEGER dentist_id "Application link to dentists.id"
+    }
+    services {
+        INTEGER id PK
+        TEXT name
+        INTEGER duration
+        INTEGER price
+        TEXT description
+        INTEGER archived
+    }
+    dentists {
+        INTEGER id PK
+        TEXT name
+        TEXT specialty
+        TEXT bio
+        INTEGER available
+        INTEGER archived
+    }
+    dentist_unavailable_dates {
+        INTEGER dentist_id PK, FK
+        TEXT date PK "Composite key with dentist_id"
+        INTEGER updated_by FK
+        TEXT updated_at
+    }
+    followups {
+        INTEGER id PK
+        INTEGER patient_id FK
+        INTEGER service_id FK
+        TEXT date
+        TEXT note
+        INTEGER appointment_id FK "Nullable until booked; not unique"
+        INTEGER dentist_id "Application link to dentists.id"
+        TEXT time
+        INTEGER withdrawn
+    }
+    reschedules {
+        INTEGER id PK
+        INTEGER appointment_id FK
+        TEXT actor "Actor category; not a user FK"
+        TEXT date
+        TEXT time
+        TEXT note
+        TEXT status
+        TEXT created
+    }
+    notifications {
+        INTEGER id PK
+        INTEGER user_id FK
+        TEXT message
+        TEXT created
+        INTEGER seen
+        INTEGER appointment_id FK "Optional appointment reference"
+    }
+    sessions {
+        TEXT token PK
+        INTEGER user_id FK
+        INTEGER expires
+    }
+    resets {
+        TEXT token PK
+        INTEGER user_id FK
+        INTEGER expires
+    }
+    password_authorizations {
+        TEXT id PK
+        INTEGER user_id FK
+        TEXT password_version
+        TEXT session_hash "Optional hash; not a session FK"
+        INTEGER expires
+    }
+    account_role_changes {
+        INTEGER id PK
+        INTEGER actor_id FK
+        INTEGER target_id FK
+        TEXT previous_role
+        TEXT new_role
+        TEXT created
+    }
+    email_verifications {
+        TEXT id PK "Hash of browser challenge secret"
+        TEXT purpose "register or reset"
+        TEXT email
+        TEXT payload "Temporary registration hash or reset identity"
+        TEXT code_hash "HMAC keyed by browser secret"
+        INTEGER expires
+        INTEGER attempts
+        INTEGER sent
+        INTEGER resends
+        INTEGER created
+        INTEGER ready
+    }
+    credential_attempts {
+        TEXT key PK
+        INTEGER count
+        INTEGER expires
+    }
+    app_migrations {
+        TEXT name PK
+        TEXT created
+    }
+    google_verifications {
+        TEXT state_hash PK
+        TEXT browser_hash
+        TEXT nonce
+        TEXT verifier
+        TEXT email
+        TEXT purpose
+        INTEGER user_id "Legacy identity; not a declared foreign key"
+        TEXT session_hash
+        INTEGER expires
+    }
+    verification_challenges {
+        TEXT id PK
+        TEXT purpose
+        TEXT email
+        TEXT name
+        TEXT phone
+        INTEGER user_id "Legacy identity; not a declared foreign key"
+        TEXT session_hash
+        TEXT google_sub
+        TEXT code_hash
+        INTEGER expires
+        INTEGER attempts
+        INTEGER verified
+        INTEGER last_sent
+    }
+    verification_limits {
+        TEXT key PK
+        INTEGER count
+        INTEGER expires
+    }

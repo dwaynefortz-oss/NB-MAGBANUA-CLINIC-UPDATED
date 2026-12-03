@@ -1,0 +1,91 @@
+digraph G { graph [rankdir=LR, splines=polyline, nodesep=0.44, ranksep=1.0, bgcolor=white, pad=0.4, fontname=Arial, fontsize=24, labelloc=t, label="C. Appointment status management and follow-up scheduling\n\n"]; node [shape=box, style=rounded, fontname=Arial, fontsize=14, margin="0.18,0.13", color=black]; edge [fontname=Arial, fontsize=11, arrowsize=0.65, color=black];
+"start" [shape=circle,style=filled,fillcolor=black,width=0.18,height=0.18,fixedsize=true,label=""];
+"select" [shape=box,label="Staff / Clinic owner\n────────────\nOpen appointment management"];
+"action" [shape=diamond,label="Staff / Clinic owner\n────────────\nReview pending\nrequest?"];
+"review" [shape=box,label="Staff / Clinic owner\n────────────\nReview patient appointment request"];
+"approve" [shape=diamond,label="Staff / Clinic owner\n────────────\nApprove\nrequest?"];
+"reason" [shape=box,label="Staff / Clinic owner\n────────────\nEnter required rejection reason"];
+"approved" [shape=box,label="System\n────────────\nSave as Approved; notify patient"];
+"confirmed" [shape=box,label="Patient\n────────────\nView Confirmed appointment"];
+"reasonvalid" [shape=diamond,label="System\n────────────\nRejection reason\nvalid?"];
+"fixreason" [shape=box,label="Staff / Clinic owner\n────────────\nCorrect rejection reason"];
+"rejected" [shape=box,label="System\n────────────\nSave Rejected status and reason;\nnotify patient"];
+"rejectedview" [shape=box,label="Patient\n────────────\nRead rejection reason in\nRejected tab / notification"];
+"rejectend" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+"followup" [shape=diamond,label="Staff / Clinic owner\n────────────\nRecommend\nfollow-up?"];
+"form" [shape=box,label="Staff / Clinic owner\n────────────\nEnter patient, service, dentist,\nrecommended date/time and care note"];
+"valid" [shape=diamond,label="System\n────────────\nRecommendation\nvalid?"];
+"fix" [shape=box,label="Staff / Clinic owner\n────────────\nCorrect recommendation"];
+"recommend" [shape=box,label="System\n────────────\nSave recommendation and notify\npatient; time is NOT reserved"];
+"read" [shape=box,label="Patient\n────────────\nView follow-up recommendation"];
+"who" [shape=diamond,label="System\n────────────\nWho books\nfollow-up?"];
+"staffbook" [shape=box,label="Staff / Clinic owner\n────────────\nSchedule visit for patient"];
+"patientbook" [shape=box,label="Patient\n────────────\nChoose Schedule visit;\nreview and confirm"];
+"slot" [shape=diamond,label="System\n────────────\nFull appointment\nstill available?"];
+"retry" [shape=box,label="Staff / Clinic owner\n────────────\nChoose another valid time;\nupdate recommendation if needed"];
+"pending" [shape=box,label="System\n────────────\nSave Pending appointment and\nlink it to recommendation"];
+"pendingview" [shape=box,label="Patient\n────────────\nView Pending follow-up request"];
+"reviewagain" [shape=box,label="Staff / Clinic owner\n────────────\nReview new request\nusing approval flow above"];
+"end" [shape=doublecircle,style=filled,fillcolor=black,width=0.20,height=0.20,fixedsize=true,label=""];
+{ rank=same; "start"; "select"; "action"; }
+{ rank=same; "review"; "approve"; "reason"; "approved"; }
+{ rank=same; "confirmed"; "reasonvalid"; "fixreason"; "rejected"; "rejectedview"; "followup"; "form"; }
+{ rank=same; "rejectend"; "valid"; "fix"; "recommend"; "read"; }
+{ rank=same; "who"; "staffbook"; "patientbook"; "slot"; "retry"; }
+{ rank=same; "pending"; "pendingview"; "reviewagain"; }
+{ rank=same; "end"; }
+"start" -> "select" [style=invis,weight=100];
+"select" -> "action" [style=invis,weight=100];
+"review" -> "approve" [style=invis,weight=100];
+"approve" -> "reason" [style=invis,weight=100];
+"reason" -> "approved" [style=invis,weight=100];
+"fixreason" -> "reasonvalid" [style=invis,weight=100];
+"reasonvalid" -> "confirmed" [style=invis,weight=100];
+"confirmed" -> "followup" [style=invis,weight=100];
+"followup" -> "rejected" [style=invis,weight=100];
+"rejected" -> "form" [style=invis,weight=100];
+"form" -> "rejectedview" [style=invis,weight=100];
+"fix" -> "valid" [style=invis,weight=100];
+"valid" -> "rejectend" [style=invis,weight=100];
+"rejectend" -> "recommend" [style=invis,weight=100];
+"recommend" -> "read" [style=invis,weight=100];
+"who" -> "staffbook" [style=invis,weight=100];
+"staffbook" -> "patientbook" [style=invis,weight=100];
+"patientbook" -> "retry" [style=invis,weight=100];
+"retry" -> "slot" [style=invis,weight=100];
+"pending" -> "pendingview" [style=invis,weight=100];
+"pendingview" -> "reviewagain" [style=invis,weight=100];
+"start" -> "select" [label="",constraint=false];
+"select" -> "action" [label="",constraint=false];
+"action" -> "review" [label="Yes",constraint=true];
+"action" -> "form" [label="No: follow-up",constraint=true];
+"review" -> "approve" [label="",constraint=false];
+"approve" -> "approved" [label="Yes",constraint=false];
+"approve" -> "reason" [label="No",constraint=false];
+"reason" -> "reasonvalid" [label="",constraint=true];
+"reasonvalid" -> "fixreason" [label="No",constraint=false];
+"fixreason" -> "reason" [label="",constraint=false];
+"reasonvalid" -> "rejected" [label="Yes",constraint=false];
+"rejected" -> "rejectedview" [label="",constraint=false];
+"rejectedview" -> "rejectend" [label="",constraint=true];
+"approved" -> "confirmed" [label="",constraint=true];
+"confirmed" -> "followup" [label="",constraint=false];
+"followup" -> "form" [label="Yes",constraint=false];
+"followup" -> "end" [label="No",constraint=true];
+"form" -> "valid" [label="",constraint=true];
+"valid" -> "fix" [label="No",constraint=false];
+"fix" -> "form" [label="",constraint=false];
+"valid" -> "recommend" [label="Yes",constraint=false];
+"recommend" -> "read" [label="",constraint=false];
+"read" -> "who" [label="",constraint=true];
+"who" -> "staffbook" [label="Staff/owner",constraint=false];
+"who" -> "patientbook" [label="Patient",constraint=false];
+"staffbook" -> "slot" [label="",constraint=false];
+"patientbook" -> "slot" [label="",constraint=false];
+"slot" -> "retry" [label="No",constraint=false];
+"retry" -> "form" [label="",constraint=false];
+"slot" -> "pending" [label="Yes",constraint=true];
+"pending" -> "pendingview" [label="",constraint=false];
+"pendingview" -> "reviewagain" [label="",constraint=false];
+"reviewagain" -> "review" [label="",constraint=false];
+}

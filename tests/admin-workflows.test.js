@@ -1,0 +1,81 @@
+import {useTestMailbox,registerViaApi} from './helpers/mailbox.js';
+const mailbox=await useTestMailbox();
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+process.env.NODE_ENV='test';process.env.DB_PATH=':memory:';process.env.SEED_TEST_PASSWORD='SeedFixture123!';
+const {server}=await import('../server/server.js');
+const {db,dateOffset}=await import('../server/database.js');
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+after(async()=>{server.close();await mailbox.close();});
+const base=`http://127.0.0.1:${server.address().port}`;
+async function api(route,method='GET',body,cookie=''){if(route==='/register')return registerViaApi(base,body,mailbox);
+  const r=await fetch(base+'/api'+route,{method,headers:{'Content-Type':'application/json',Cookie:cookie},body:body?JSON.stringify(body):undefined});
+  return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};
+}
+const owner=(await api('/login','POST',{username:'yongco',password:'SeedFixture123!'})).cookie;
+const patient=(await api('/login','POST',{username:'dwaynelei',password:'SeedFixture123!'})).cookie;
+const day=offset=>{const date=dateOffset(offset);return new Date(date+'T12:00:00').getDay()===0?dateOffset(offset+1):date;};
+
+test('Patient identity and scheduling survive promotion; staff can also respond to proposals for their own visits',async()=>{
+  await api('/register','POST',{name:'Patient Staff',email:'patient-staff@example.test',password:'StaffPassword123!'});
+  const login=await api('/login','POST',{email:'patient-staff@example.test',password:'StaffPassword123!'}),id=login.data.user.id;
+  assert.equal(login.data.user.is_patient,1);
+  assert.equal((await api('/accounts/'+id+'/promote','POST',{},owner)).status,200);
+  const promoted=await api('/login','POST',{email:'patient-staff@example.test',password:'StaffPassword123!'});
+  assert.equal(promoted.data.user.is_patient,1);
+  let data=(await api('/data','GET',null,owner)).data;
+  assert.ok(data.patients.some(p=>p.id===id),'A promoted patient remains in the patient directory even before their first visit');
+  const booking=await api('/appointments','POST',{patient_id:id,service_id:1,dentist_id:1,date:day(35),time:'09:00'},owner);
+  assert.equal(booking.status,201,booking.data.error);
+  assert.equal((await api('/appointments/'+booking.data.id,'PATCH',{propose:true,date:day(35),time:'10:00'},owner)).status,200);
+  data=(await api('/data','GET',null,promoted.cookie)).data;
+  const proposal=data.reschedules.find(r=>r.appointment_id===booking.data.id&&r.status==='Pending');
+  assert.equal((await api('/reschedules/'+proposal.id,'PATCH',{decision:'accept'},promoted.cookie)).status,200);
+  assert.equal(db.prepare('SELECT time FROM appointments WHERE id=?').get(booking.data.id).time,'10:00');
+  assert.equal((await api('/followups','POST',{patient_id:id,service_id:1,dentist_id:1,date:day(36),time:'09:00'},owner)).status,201);
+  assert.equal((await api('/accounts/'+id+'/demote','POST',{},owner)).status,200);
+  assert.equal(db.prepare('SELECT is_patient FROM users WHERE id=?').get(id).is_patient,1);
+  assert.equal((await api('/appointments','POST',{patient_id:1,service_id:1,dentist_id:1,date:day(35),time:'11:00'},owner)).status,400,'Staff-only accounts are not silently used as patients');
+});
+
+test('Follow-up edits recheck slots, preserve patient identity, notify patients, and protect booked or withdrawn records',async()=>{
+  const body={patient_id:2,service_id:1,dentist_id:1,date:day(45),time:'09:00',note:'Original care advice'};
+  assert.equal((await api('/followups','POST',body,owner)).status,201);
+  const f=(await api('/data','GET',null,owner)).data.followups.find(f=>f.note===body.note),route='/followups/'+f.id;
+  assert.equal((await api(route,'PATCH',{...body,note:'Unauthorized'},patient)).status,403);
+  assert.equal((await api(route,'PATCH',{...body,patient_id:3},owner)).status,400);
+  assert.equal((await api(route,'PATCH',{...body,dentist_id:4},owner)).status,400);
+  const updated={...body,dentist_id:2,time:'10:00',note:'Updated care advice'};
+  assert.equal((await api(route,'PATCH',updated,owner)).status,200);
+  let data=(await api('/data','GET',null,patient)).data;
+  assert.equal(data.followups.find(x=>x.id===f.id).dentist_id,2);
+  assert.equal(data.followups.find(x=>x.id===f.id).time,'10:00');
+  assert.ok(data.notifications.some(n=>n.message.includes('updated your follow-up recommendation')));
+  assert.equal((await api('/appointments','POST',{...updated,followup_id:f.id},patient)).status,201);
+  assert.equal((await api(route,'PATCH',{withdraw:true},owner)).status,409);
+  assert.equal((await api(route,'PATCH',body,owner)).status,409);
+  assert.equal((await api('/followups','POST',{...body,time:'11:00',note:'Withdraw this advice'},owner)).status,201);
+  const withdrawal=(await api('/data','GET',null,owner)).data.followups.find(f=>f.note==='Withdraw this advice');
+  assert.equal((await api('/followups/'+withdrawal.id,'PATCH',{withdraw:true},owner)).status,200);
+  data=(await api('/data','GET',null,patient)).data;
+  assert.equal(data.followups.some(f=>f.id===withdrawal.id),false);
+  assert.ok(data.notifications.some(n=>n.message.includes('withdrew a follow-up')));
+  assert.equal((await api('/appointments','POST',{...body,time:'11:00',followup_id:withdrawal.id},patient)).status,400);
+  assert.equal((await api('/followups/'+withdrawal.id,'PATCH',body,owner)).status,409);
+  assert.equal((await api('/data','GET',null,owner)).data.followups.find(f=>f.id===withdrawal.id).withdrawn,1);
+});
+
+test('Rejection stays distinct from cancellation and frees the slot; pausing a dentist preserves booked visits',async()=>{
+  const body={service_id:1,dentist_id:3,date:day(55),time:'09:00'};
+  const booking=await api('/appointments','POST',body,patient);assert.equal(booking.status,201);
+  assert.equal((await api('/appointments/'+booking.data.id,'PATCH',{status:'Completed'},owner)).status,400);
+  assert.equal((await api('/appointments/'+booking.data.id,'PATCH',{status:'Rejected',rejection_reason:'The dentist is unavailable. Please choose another date.'},owner)).status,200);
+  assert.equal(db.prepare('SELECT status FROM appointments WHERE id=?').get(booking.data.id).status,'Rejected');
+  assert.equal((await api('/appointments/'+booking.data.id,'PATCH',{status:'Approved'},owner)).status,400);
+  const next=await api('/appointments','POST',body,patient);assert.equal(next.status,201,'Rejected requests do not reserve a slot');
+  assert.equal((await api('/appointments/'+next.data.id,'PATCH',{status:'Approved'},owner)).status,200);
+  assert.equal((await api('/appointments/'+next.data.id,'PATCH',{status:'Rejected',rejection_reason:'The dentist is unavailable. Please choose another date.'},owner)).status,409);
+  assert.equal((await api('/dentists/3','PATCH',{available:false},owner)).status,200);
+  assert.equal(db.prepare('SELECT status FROM appointments WHERE id=?').get(next.data.id).status,'Approved');
+  assert.equal((await api('/appointments','POST',{...body,time:'10:00'},patient)).status,400);
+});

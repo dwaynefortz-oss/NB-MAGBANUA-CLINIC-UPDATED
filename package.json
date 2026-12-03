@@ -1,0 +1,31 @@
+{
+  "name": "nb-magbanua-dental-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node --watch scripts/start.mjs",
+    "email:check": "node scripts/check-email.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "test:admin-browser": "node tests/admin-workflows-browser.mjs",
+    "test:patient-browser": "node tests/patient-workflows-browser.mjs",
+    "test:dentist-calendar": "node tests/dentist-calendar-browser.mjs",
+    "test:service-duration": "node tests/service-duration-browser.mjs",
+    "test:patient-print": "node tests/patient-print-browser.mjs",
+    "test:email-otp": "node tests/email-otp-browser.mjs",
+    "test:owner-overview": "node tests/owner-overview-browser.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.8",
+    "nodemailer": "^10.6.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
